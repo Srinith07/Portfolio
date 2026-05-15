@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Srinith N Portfolio</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(to bottom right, #000, #111827, #020617);
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* Background Blur */
+      .blur1 {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: rgba(6, 182, 212, 0.2);
+        filter: blur(120px);
+        border-radius: 50%;
+        top: 0;
+        left: 0;
+        z-index: -1;
+      }
+
+      .blur2 {
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        background: rgba(168, 85, 247, 0.2);
+        filter: blur(120px);
+        border-radius: 50%;
+        bottom: 0;
+        right: 0;
+        z-index: -1;
+      }
+
+      /* Navbar */
+      nav {
+        position: sticky;
+        top: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 8%;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 1000;
+      }
+
+      nav h1 {
+        color: #22d3ee;
+        font-size: 28px;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #22d3ee;
+      }
+
+      /* Hero */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 80px 8%;
+        gap: 50px;
+        flex-wrap: wrap;
+      }
+
+      .hero-text {
+        flex: 1;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 25px;
+        color: #67e8f9;
+      }
+
+      .hero h2 {
+        font-size: 70px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .hero h2 span {
+        color: #22d3ee;
+      }
+
+      .hero p {
+        color: #d1d5db;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        max-width: 650px;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 14px 30px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn-primary {
+        background: #22d3ee;
+        color: black;
+      }
+
+      .btn-primary:hover {
+        background: #67e8f9;
+      }
+
+      .btn-secondary {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      /* Profile */
+      .profile-card {
+        padding: 15px;
+        border-radius: 30px;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .profile-card img {
+        width: 320px;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+
+      /* Sections */
+      section {
+        padding: 80px 8%;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 45px;
+        color: #22d3ee;
+        margin-bottom: 50px;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 30px;
+        padding: 40px;
+      }
+
+      /* Skills */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 25px;
+      }
+
+      .skill-card {
+        text-align: center;
+        padding: 30px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-5px);
+      }
+
+      /* Projects */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        padding: 35px;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .project-card h3 {
+        color: #67e8f9;
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      .project-card p {
+        color: #d1d5db;
+        line-height: 1.7;
+      }
+
+      /* Contact */
+      .contact {
+        text-align: center;
+      }
+
+      .contact p {
+        margin: 15px 0;
+        font-size: 18px;
+        color: #d1d5db;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #9ca3af;
+        margin-top: 50px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .hero h2 {
+          font-size: 50px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav ul {
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="blur1"></div>
+    <div class="blur2"></div>
+
+    <!-- Navbar -->
+    <nav>
+      <h1>Srinith N</h1>
+
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="tag">Data Analyst | AI & ML Enthusiast</div>
+
+        <h2>Hi, I'm <span>Srinith N</span></h2>
+
+        <p>
+          Passionate Data Analyst and AI enthusiast focused on building
+          intelligent solutions using Machine Learning, Data Analytics, and
+          modern technologies.
+        </p>
+
+        <div class="buttons">
+          <a
+            href="https://github.com/Srinith07"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/srinith-n-70063826b/"
+            target="_blank"
+            class="btn btn-secondary"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div class="profile-card">
+        <img src="profile.jpeg" alt="Srinith" />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+
+      <div class="glass">
+        <p style="font-size: 18px; color: #d1d5db; line-height: 1.8">
+          I'm Srinith N from Bangalore, currently pursuing BE in Artificial
+          Intelligence and Data Science at Sambhram Institute of Technology. I
+          enjoy building AI-powered applications, analyzing data trends, and
+          creating innovative solutions using Machine Learning and modern
+          development tools.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+
+      <div class="skills-grid">
+        <div class="skill-card">Python</div>
+        <div class="skill-card">Machine Learning</div>
+        <div class="skill-card">React</div>
+        <div class="skill-card">TensorFlow</div>
+        <div class="skill-card">SQL</div>
+        <div class="skill-card">Power BI</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="projects">
+        <div class="project-card">
+          <h3>AI Explainability to Predict Churn & Cheat Detection</h3>
+
+          <p>
+            Built an AI-powered system to predict user churn and detect cheating
+            patterns in online gaming platforms using Machine Learning and
+            Explainable AI techniques.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h3>Academic FAQ Chatbot</h3>
+
+          <p>
+            Developed a chatbot system to answer academic-related queries using
+            Natural Language Processing and conversational AI.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <h2 class="section-title">Education</h2>
+
+      <div class="glass">
+        <h3 style="font-size: 28px; margin-bottom: 15px">
+          Sambhram Institute of Technology
+        </h3>
+
+        <p style="font-size: 20px; color: #d1d5db">
+          Bachelor of Engineering (BE)
+        </p>
+
+        <p style="margin-top: 10px; color: #9ca3af">
+          Artificial Intelligence & Data Science | 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact Me</h2>
+
+      <div class="glass contact">
+        <p>📧 srinithgowda20@gmail.com</p>
+
+        <p>📱 9731629259</p>
+
+        <p>📍 Bangalore, India</p>
+
+        <div class="buttons" style="justify-content: center; margin-top: 30px">
+          <a
+            href="https://github.com/Srinith07"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/srinith-n-70063826b/"
+            target="_blank"
+            class="btn btn-secondary"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Srinith N • Portfolio Website</footer>
+  </body>
+</html>
